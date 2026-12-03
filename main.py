@@ -11,7 +11,18 @@ import sys
 
 ENTRY = "I dropped you because the printer connected first and I got jealous. It's been offline for months and suddenly it's the favourite?"
 
+def validate_entry(text):
+    """Entry must be a single non-empty line of 1-140 characters."""
+    if not text or not text.strip():
+        raise ValueError("entry must not be empty")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
+    if not 1 <= len(text) <= 140:
+        raise ValueError("entry must be 1-140 characters")
+    return text
+
 def main():
+    validate_entry(ENTRY)
     out = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
     parent = os.path.dirname(out)
     if parent:
